@@ -1,0 +1,20 @@
+abstract class ImageManager{
+  static const String brandingImage="assets/images/brandingName.png";
+  static const String splashImage="assets/images/splashImage.png";
+  static const String quranBg="assets/images/quran_bg.png";
+  static const String islami="assets/images/Islami.png";
+  static const String mosque="assets/images/Mosque.png";
+  static const String imgMostRecent="assets/images/img_most_recent.png";
+  static const String frameNumber="assets/images/img_sur_number_frame.png";
+  static const String bottomDecoration="assets/images/img_bottom_decoration.png";
+  static const String leftCorner="assets/images/img_left_corner.png";
+  static const String rightCorner="assets/images/img_right_corner.png";
+}
+abstract class IconsManager{
+  static const String quran="assets/icons/ic_quran.svg";
+  static const String hadith ="assets/icons/ic_hadeth.svg";
+  static const String sibha="assets/icons/ic_sebha.svg";
+  static const String time="assets/icons/ic_time.svg";
+  static const String radio="assets/icons/ic_radio.svg";
+
+}
