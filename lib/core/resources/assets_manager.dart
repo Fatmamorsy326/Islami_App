@@ -9,6 +9,10 @@ abstract class ImageManager{
   static const String bottomDecoration="assets/images/img_bottom_decoration.png";
   static const String leftCorner="assets/images/img_left_corner.png";
   static const String rightCorner="assets/images/img_right_corner.png";
+  static const String islami_logo="assets/images/islami_logo.png";
+  static const String hadith_bg="assets/images/hadith_bg.png";
+  static const String hadithCard_bg="assets/images/HadithCardBackGround.png";
+  static const String sibha_bg="assets/images/sibha_bg.png";
 }
 abstract class IconsManager{
   static const String quran="assets/icons/ic_quran.svg";
