@@ -13,6 +13,13 @@ abstract class ImageManager{
   static const String hadith_bg="assets/images/hadith_bg.png";
   static const String hadithCard_bg="assets/images/HadithCardBackGround.png";
   static const String sibha_bg="assets/images/sibha_bg.png";
+  static const String sibha_body="assets/images/SebhaBody.png";
+  static const String head_of_sibha="assets/images/headOfSibha.png";
+  static const String kobba="assets/images/kobba.png";
+  static const String radio="assets/images/radio.png";
+  static const String reading_quran="assets/images/reading_quran.png";
+  static const String marhaba="assets/images/marhaba.png";
+  static const String bearish="assets/images/bearish.png";
 }
 abstract class IconsManager{
   static const String quran="assets/icons/ic_quran.svg";

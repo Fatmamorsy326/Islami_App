@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:islamii/core/resources/colors_manager.dart';
 import 'package:islamii/core/routes_manager/routes_manager.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-void main() {
-  runApp(IslamiApp());
+void main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs =await SharedPreferences.getInstance();
+  final seenOnBoarding=prefs.getBool("seenOnboarding") ?? false;
+  runApp(IslamiApp(seenOnboarding: seenOnBoarding));
 }
 class IslamiApp extends StatelessWidget {
-  const IslamiApp({super.key});
+  final bool seenOnboarding;
+  IslamiApp({super.key,required this.seenOnboarding});
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +39,7 @@ class IslamiApp extends StatelessWidget {
       themeMode: ThemeMode.light,
       debugShowCheckedModeBanner: false,
       routes: RoutesManager.routes,
-      initialRoute:RoutesManager.splash ,
+      initialRoute:seenOnboarding?RoutesManager.splash :RoutesManager.introPage ,
     );
   }
 }
