@@ -3,7 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:islamii/core/extentions/context_extention.dart';
 import 'package:islamii/core/resources/assets_manager.dart';
 import 'package:islamii/core/resources/colors_manager.dart';
-import 'package:islamii/features/main_layout/quran/most_recently.dart';
+import 'package:islamii/features/main_layout/quran/most_recent_item.dart';
+import 'package:islamii/features/main_layout/quran/most_recent_suras.dart';
 import 'package:islamii/features/main_layout/quran/sura_in_list.dart';
 import 'package:islamii/models/sura_model.dart';
 
@@ -16,6 +17,7 @@ class QuranTap extends StatefulWidget {
 
 class _QuranTapState extends State<QuranTap> {
   List<SuraModel> filterdSuras=SuraModel.suras;
+  GlobalKey<MostRecentSurasState> recentKey=GlobalKey<MostRecentSurasState>();
   void searchOnSura(String value) {
     filterdSuras=SuraModel.suras.where((sura) => sura.englishName.toLowerCase().contains(value.toLowerCase()) ||sura.arabicName.contains(value)).toList();
     setState(() {
@@ -107,24 +109,7 @@ class _QuranTapState extends State<QuranTap> {
                   ),
                 ),
                 SizedBox(height: 20),
-                Text(
-                  "Most Recently ",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: ColorsManager.ofWhite,
-                  ),
-                ),
-                SizedBox(height: 10),
-                SizedBox(
-                  height: context.getHeight * 0.174,
-                  child: ListView.separated(
-                    separatorBuilder: (context, index) => SizedBox(width: 10),
-                    scrollDirection: Axis.horizontal,
-                    itemBuilder: (context, index) => MostRecently(),
-                    itemCount: 10,
-                  ),
-                ),
+                MostRecentSuras(key: recentKey,),
                 SizedBox(height: 10),
                 Text(
                   "Suras List",
@@ -139,7 +124,7 @@ class _QuranTapState extends State<QuranTap> {
                   physics: NeverScrollableScrollPhysics(),
                   shrinkWrap: true,
                   padding: EdgeInsets.all(0),
-                  itemBuilder: (context, index) => SuraInList(sura: filterdSuras[index],),
+                  itemBuilder: (context, index) => SuraInList(sura: filterdSuras[index],mostRecentKey: recentKey,),
                   separatorBuilder: (context, index) => Divider(
                     indent: context.getWidth * 0.148,
                     endIndent: context.getWidth * 0.148,
